@@ -26,12 +26,18 @@ function App() {
 
   const resetRound = useCallback((newPair = false) => {
     setBoard(createEmptyBoard())
-    setCurrentPlayer('player1')
+    setCurrentPlayer((prevPlayer) =>
+      mode === MODES.LOCAL
+        ? prevPlayer === 'player1'
+          ? 'player2'
+          : 'player1'
+        : 'player1',
+    )
     setWinLine(null)
     setGameOver(false)
     setLastResult(null)
     if (newPair) setEmojis(pickRandomPair())
-  }, [])
+  }, [mode])
 
   const handleGameEnd = useCallback(
     (result, line) => {
